@@ -13,12 +13,12 @@ New-Item -ItemType Directory -Force build\original, build\revisado, evidencias |
 
 Write-Host "== Compilando original"
 javac --release 17 -encoding UTF-8 -cp $CP_COMPILAR -d build\original `
-  original\AutenticacaoLegada.java (Get-ChildItem testes\comum\*.java) (Get-ChildItem testes\original\*.java)
+  original\AutenticacaoLegada.java (Get-ChildItem testes\comum\*.java).FullName (Get-ChildItem testes\original\*.java).FullName
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host "== Compilando revisado"
 javac --release 17 -encoding UTF-8 -Xlint:all,-path -cp $CP_COMPILAR -d build\revisado `
-  (Get-ChildItem revisado\src\autenticacao\*.java) (Get-ChildItem testes\comum\*.java) (Get-ChildItem testes\revisado\*.java)
+  (Get-ChildItem revisado\src\autenticacao\*.java).FullName (Get-ChildItem testes\comum\*.java).FullName (Get-ChildItem testes\revisado\*.java).FullName
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host "== Testes do ORIGINAL (falhas esperadas: demonstram os defeitos)"
