@@ -7,6 +7,9 @@
 **Professor:** Daniel Ohata  
 **Semestre:** 2026.2  
 
+
+**Planilha da Etapa 1:** [PLANO_DE_TESTE.xlsx](PLANO_DE_TESTE.xlsx) (aba CAIXA BRANCA (ESTÁTICO))
+
 ---
 
 ## Sumário
