@@ -1,0 +1,35 @@
+╷
+└─ JUnit Jupiter ✔
+   └─ TesteAutenticacao ✔
+      ├─ CT01 - abrirConexao com banco disponível retorna conexão válida ✔
+      ├─ CT02 - abrirConexao com banco indisponível deve sinalizar a falha ✔
+      ├─ CT03 - autenticar com credenciais válidas ✔
+      ├─ CT04 - autenticar com senha incorreta ✔
+      ├─ CT05 - autenticar com usuário inexistente ✔
+      ├─ CT06 - senha incorreta após login válido na mesma instância ✔
+      ├─ CT07 - SQL injection no campo usuário (comentário --) ✔
+      ├─ CT08 - SQL injection no campo senha (' OR '1'='1) ✔
+      ├─ CT09 - usuário legítimo com apóstrofo no login ✔
+      ├─ CT10 - autenticar com banco indisponível deve sinalizar a falha ✔
+      ├─ CT11 - usuário e senha vazios devem ser rejeitados antes da consulta ✔
+      ├─ CT12 - usuário nulo deve ser rejeitado ✔
+      ├─ CT13 - recursos JDBC fechados após autenticar ✔
+      ├─ CT14 - tentativa falha não mantém o nome do usuário anterior ✔
+      ├─ CT15 - configuração do banco vem do ambiente e falha se ausente ✔
+      ├─ CT16 - hash de senha confere apenas com a senha correta ✔
+      └─ CT17 - erro de SQL durante a consulta gera exceção e fecha a conexão ✔
+
+Test run finished after 2221 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[        17 tests found           ]
+[         0 tests skipped         ]
+[        17 tests started         ]
+[         0 tests aborted         ]
+[        17 tests successful      ]
+[         0 tests failed          ]
+

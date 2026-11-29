@@ -1,0 +1,150 @@
+╷
+└─ JUnit Jupiter ✔
+   └─ TesteAutenticacaoLegada ✔
+      ├─ CT01 - abrirConexao com banco disponível retorna conexão válida ✔
+      ├─ CT02 - abrirConexao com banco indisponível deve sinalizar a falha ✘ abrirConexao() engoliu a SQLException e retornou null ==> Expected java.lang.RuntimeException to be thrown, but nothing was thrown.
+      ├─ CT03 - autenticar com credenciais válidas ✔
+      ├─ CT04 - autenticar com senha incorreta ✔
+      ├─ CT05 - autenticar com usuário inexistente ✔
+      ├─ CT06 - senha incorreta após login válido na mesma instância ✘ o atributo 'autenticado' não é reiniciado e continua true ==> expected: <false> but was: <true>
+      ├─ CT07 - SQL injection no campo usuário (comentário --) ✘ a consulta concatenada ignorou a verificação de senha ==> expected: <false> but was: <true>
+      ├─ CT08 - SQL injection no campo senha (' OR '1'='1) ✘ a condição OR sempre verdadeira autenticou sem a senha correta ==> expected: <false> but was: <true>
+      ├─ CT09 - usuário legítimo com apóstrofo no login ✘ o apóstrofo quebrou o SQL e a SQLException foi engolida ==> expected: <true> but was: <false>
+      ├─ CT10 - autenticar com banco indisponível deve sinalizar a falha ✘ a NullPointerException em conexao.createStatement() foi engolida e o método retornou false ==> Expected java.lang.RuntimeException to be thrown, but nothing was thrown.
+      ├─ CT11 - usuário e senha vazios devem ser rejeitados antes da consulta ✘ não há validação de entrada; a consulta foi enviada ao banco ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+      ├─ CT12 - usuário nulo deve ser rejeitado ✘ null foi concatenado como o texto 'null' na consulta ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+      ├─ CT13 - recursos JDBC fechados após autenticar ✘ Connection, Statement e ResultSet ficaram abertos ==> expected: <0> but was: <3>
+      └─ CT14 - tentativa falha não mantém o nome do usuário anterior ✘ getUltimoUsuario() ainda devolve o nome da sessão anterior ==> expected: <> but was: <Ana Souza>
+
+Failures (10):
+  JUnit Jupiter:TesteAutenticacaoLegada:CT02 - abrirConexao com banco indisponível deve sinalizar a falha
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct02', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: abrirConexao() engoliu a SQLException e retornou null ==> Expected java.lang.RuntimeException to be thrown, but nothing was thrown.
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+       TesteAutenticacaoLegada.ct02(TesteAutenticacaoLegada.java:68)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT06 - senha incorreta após login válido na mesma instância
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct06', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: o atributo 'autenticado' não é reiniciado e continua true ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+       org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+       TesteAutenticacaoLegada.ct06(TesteAutenticacaoLegada.java:97)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT07 - SQL injection no campo usuário (comentário --)
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct07', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: a consulta concatenada ignorou a verificação de senha ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+       org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+       TesteAutenticacaoLegada.ct07(TesteAutenticacaoLegada.java:104)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT08 - SQL injection no campo senha (' OR '1'='1)
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct08', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: a condição OR sempre verdadeira autenticou sem a senha correta ==> expected: <false> but was: <true>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+       org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+       org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+       TesteAutenticacaoLegada.ct08(TesteAutenticacaoLegada.java:111)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT09 - usuário legítimo com apóstrofo no login
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct09', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: o apóstrofo quebrou o SQL e a SQLException foi engolida ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+       TesteAutenticacaoLegada.ct09(TesteAutenticacaoLegada.java:118)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT10 - autenticar com banco indisponível deve sinalizar a falha
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct10', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: a NullPointerException em conexao.createStatement() foi engolida e o método retornou false ==> Expected java.lang.RuntimeException to be thrown, but nothing was thrown.
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+       TesteAutenticacaoLegada.ct10(TesteAutenticacaoLegada.java:126)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT11 - usuário e senha vazios devem ser rejeitados antes da consulta
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct11', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: não há validação de entrada; a consulta foi enviada ao banco ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+       TesteAutenticacaoLegada.ct11(TesteAutenticacaoLegada.java:133)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT12 - usuário nulo deve ser rejeitado
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct12', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: null foi concatenado como o texto 'null' na consulta ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+       TesteAutenticacaoLegada.ct12(TesteAutenticacaoLegada.java:140)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT13 - recursos JDBC fechados após autenticar
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct13', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Connection, Statement e ResultSet ficaram abertos ==> expected: <0> but was: <3>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+       TesteAutenticacaoLegada.ct13(TesteAutenticacaoLegada.java:148)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+  JUnit Jupiter:TesteAutenticacaoLegada:CT14 - tentativa falha não mantém o nome do usuário anterior
+    MethodSource [className = 'TesteAutenticacaoLegada', methodName = 'ct14', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: getUltimoUsuario() ainda devolve o nome da sessão anterior ==> expected: <> but was: <Ana Souza>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+       TesteAutenticacaoLegada.ct14(TesteAutenticacaoLegada.java:157)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+Test run finished after 319 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[        14 tests found           ]
+[         0 tests skipped         ]
+[        14 tests started         ]
+[         0 tests aborted         ]
+[         4 tests successful      ]
+[        10 tests failed          ]
+
